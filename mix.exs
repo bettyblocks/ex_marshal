@@ -4,7 +4,7 @@ defmodule ExMarshal.Mixfile do
   def project do
     [app: :ex_marshal,
      version: "0.0.13",
-     elixir: "~> 1.1",
+     elixir: "~> 1.16",
      deps: deps(),
      description: description(),
      package: package()]
@@ -25,7 +25,7 @@ defmodule ExMarshal.Mixfile do
 
   defp deps do
     [
-      {:decimal, "~> 1.5 or ~> 2.0"},
+      {:decimal, "~> 1.5 or ~> 2.0 or ~> 3.0"},
       {:ex_doc, ">= 0.0.0", only: :dev}
     ]
   end

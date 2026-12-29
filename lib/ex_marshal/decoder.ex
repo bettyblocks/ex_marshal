@@ -142,7 +142,7 @@ defmodule ExMarshal.Decoder do
   defp decode_string(<<value::binary>>, state) do
     {str_bytes, value, state} = decode_fixnum(value, state)
 
-    <<str::size(str_bytes)-bytes, rest::binary>> = value
+    <<str::size(^str_bytes)-bytes, rest::binary>> = value
     <<6, delimiter::8, rest::binary>> = rest
 
     case delimiter do
@@ -159,10 +159,10 @@ defmodule ExMarshal.Decoder do
 
             {str, rest, state}
           x ->
-            <<_encoding_word::size(x)-bytes, 34, encoding_name_size::8, rest::binary>> = rest
+            <<_encoding_word::size(^x)-bytes, 34, encoding_name_size::8, rest::binary>> = rest
             {encoding_name_size, _, state} = decode_fixnum(<<encoding_name_size>>, state)
 
-            <<enc_name::size(encoding_name_size)-bytes, rest::binary>> = rest
+            <<enc_name::size(^encoding_name_size)-bytes, rest::binary>> = rest
 
             state = update_references(str, state)
             state = update_links_state(state, enc_name)
@@ -179,7 +179,7 @@ defmodule ExMarshal.Decoder do
 
   defp decode_raw_string(<<str_length::8, value::binary>>, state) do
     {str_bytes, _, state} = decode_fixnum(<<str_length>>, state)
-    <<value::size(str_bytes)-bytes, rest::binary>> = value
+    <<value::size(^str_bytes)-bytes, rest::binary>> = value
 
     {value, rest, state}
   end
@@ -193,7 +193,7 @@ defmodule ExMarshal.Decoder do
   defp decode_symbol(<<symbol_length::8, value::binary>>, state) do
     {symbol_bytes, _, state} = decode_fixnum(<<symbol_length>>, state)
 
-    <<value::size(symbol_bytes)-bytes, rest::binary>> = value
+    <<value::size(^symbol_bytes)-bytes, rest::binary>> = value
     atom_value = String.to_atom(value)
 
     state = update_links_state(state, atom_value)
@@ -224,7 +224,7 @@ defmodule ExMarshal.Decoder do
     {size, _, state} = decode_fixnum(<<size_byte>>, state)
     size = size * 2 * 8
 
-    <<bignum::native-integer-size(size), rest::binary>> = value
+    <<bignum::native-integer-size(^size), rest::binary>> = value
 
     if sign == "+" do
       state = update_references(bignum, state)
